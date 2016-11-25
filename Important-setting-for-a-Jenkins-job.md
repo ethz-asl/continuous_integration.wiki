@@ -9,4 +9,4 @@ If the job needs a roscore running it must have a --roscore argument for run_bui
 
 ### SSH-Agent
 
-ssh-agent-setup.jpg
+[[img/ssh-agent-setup.jpg]]
