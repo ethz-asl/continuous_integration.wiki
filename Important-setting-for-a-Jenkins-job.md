@@ -19,7 +19,7 @@ By binding a job to a certain label, a job can be restricted to certain operatin
 The following labels are supported:
 * ubuntu-trusty (with ROS indigo)
 * ubuntu-xenial (with ROS kinetic)
-* ubuntu (almost identical to ubuntu-trusty)
+* ubuntu : (the "current" Ubuntu. Still Trusty)
 * osx (with ROS indigo)
 
 ---
