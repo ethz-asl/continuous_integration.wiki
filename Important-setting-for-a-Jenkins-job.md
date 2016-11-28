@@ -31,7 +31,9 @@ The following labels are supported:
 [[img/roscore.jpg]]
 
 ### Prepare Script
+Assuming the script is in `tools/ci/prepare-jenkins-slave.sh` and the repository gets extracted into `src/` (Local subdirectory for repo) then this makes Jenkins run it **after** cloning the repository and its dependencies and **before** build.
 [[img/prepare-script.png]]
+`$WORKSPACE` is optional here because it is implicitly relative to `$WORKSPACE`.
 ####Example prepare-scripts:
 * [continuous_integration](https://github.com/ethz-asl/continuous_integration/blob/master/prepare-build.sh)
 * [mav_install](https://github.com/ethz-asl/mav_tools/blob/master/mav_install/prepare-jenkins-slave.sh)
