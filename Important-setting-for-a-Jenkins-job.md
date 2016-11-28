@@ -12,16 +12,15 @@ For this, the `--prepare-system-script` or `-x` argument for `run_build.sh` need
 See [prepare-script](#prepare-script).
 The script can run `sudo apt-get install`, other commands requiring sudo permissions are not possible.
 
-## Binding a job to labels
-Jenkins builds a job only on a slave with a matching label.
-By binding a job to a certain label, a job can be restricted to certain slaves or operating systems.
-(see [label](#label))
+## Binding a job to labels or nodes
+If a Job is bound to a label or a node then Jenkins builds the job only on the specified node or a node (master or slave) with a matching label (see [label](#label)).
+By binding a job to a certain label, a job can be restricted to certain operating systems / build environment.
 
 The following labels are supported:
-* ubuntu-trusty
-* ubuntu-xenial
+* ubuntu-trusty (with ROS indigo)
+* ubuntu-xenial (with ROS kinetic)
 * ubuntu (almost identical to ubuntu-trusty)
-* osx
+* osx (with ROS indigo)
 
 ---
 
