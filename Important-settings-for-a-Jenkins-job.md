@@ -1,4 +1,4 @@
-##General requirements for any Job!
+## General requirements for any Job!
 * Turn on the **SSH-Agent** if you don't bind (e.g. via [labels](#binding-a-job-to-labels)) it to the master node.
 (see [ssh-agent](#ssh-agent))
 
@@ -33,8 +33,8 @@ The following labels are supported:
 ### Prepare Script
 Assuming the script is in `tools/ci/prepare-jenkins-slave.sh` and the repository gets extracted into `src/` (Local subdirectory for repo) then this makes Jenkins run it **after** cloning the repository and its dependencies and **before** build.
 [[img/prepare-script.png]]
-`$WORKSPACE` is optional here because it is implicitly relative to `$WORKSPACE`.
-####Example prepare-scripts:
+`$WORKSPACE/` **is optional here and not recommended** because it is implicitly relative to `$WORKSPACE` through the working directory. Furthermore mind the possibility of white spaces in the `$WORKSPACE` variable (e.g. through label expressions). The example above would fail then because of missing quotes `"..."`.  (TODO get a better example)
+#### Example prepare-scripts:
 * [continuous_integration](https://github.com/ethz-asl/continuous_integration/blob/master/prepare-build.sh)
 * [mav_install](https://github.com/ethz-asl/mav_tools/blob/master/mav_install/prepare-jenkins-slave.sh)
 * [multiagent_mapping](https://github.com/ethz-asl/multiagent_mapping/blob/master/tools/ci/prepare-jenkins-slave.sh)
