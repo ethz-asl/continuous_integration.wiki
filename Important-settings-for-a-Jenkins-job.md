@@ -43,3 +43,13 @@ Make sure to not have white spaces in the path to the prepare-jenkins-slave.sh s
 ### Label
 This binds the job to the label `ubuntu-test`:
 [[img/jenkins-label.jpg]]
+
+### Build triggers
+Binding a job to GitHub pull requests is configured in ``Build triggers -> GitHub Pull Request Builder``. Especially for open-source repositories, this can cause security issues as a PR can be created by everyone. Therefore ``Build every pull request automatically without asking (Dangerous!).`` must be deactivated. See [#32](https://github.com/ethz-asl/lab-infrastructure-private/issues/32).
+ 
+When a new pull request is opened in the project and the author of the pull request isn't white-listed, builder will ask ``Can one of the admins verify this patch?``. To interact with Jenkins, comment in GitHub using (copied from [here](https://wiki.jenkins.io/display/JENKINS/Github+pull+request+builder+plugin)):
+* ``ok to test`` to accept this pull request for testing
+* ``test this please`` for a one time test run
+* ``add to whitelist`` to add the author to the whitelist
+If the build fails for other various reasons you can rebuild.
+* ``retest this please`` to start a new build
